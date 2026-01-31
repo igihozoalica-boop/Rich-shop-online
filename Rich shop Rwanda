@@ -1,0 +1,228 @@
+<!-- File: index.html -->
+<!DOCTYPE html>
+<html lang="rw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rich Fashion | Imyenda n'Amafoto</title>
+    <style>
+        /* CSS y'ubwiza */
+        :root {
+            --pink: #e83e8c;
+            --dark: #333;
+            --light: #f8f9fa;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+        .header {
+            background: var(--dark);
+            color: white;
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--pink);
+        }
+        .language-switcher button {
+            background: transparent;
+            color: white;
+            border: 1px solid white;
+            padding: 5px 10px;
+            margin: 0 5px;
+            cursor: pointer;
+        }
+        .whatsapp-btn {
+            background: #25D366;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 5px;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            padding: 20px;
+        }
+        .product-card {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+        }
+        .product-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+        .price {
+            color: var(--pink);
+            font-size: 20px;
+            font-weight: bold;
+        }
+        .add-to-cart {
+            background: var(--pink);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        .cart-icon {
+            position: fixed;
+            top: 80px;
+            right: 20px;
+            background: var(--pink);
+            color: white;
+            padding: 10px 15px;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <div class="logo">RICH FASHION</div>
+        <div class="language-switcher">
+            <button onclick="changeLanguage('rw')">Kinyarwanda</button>
+            <button onclick="changeLanguage('en')">English</button>
+            <button onclick="changeLanguage('fr')">Français</button>
+        </div>
+        <a href="https://wa.me/250791418721" class="whatsapp-btn" target="_blank">
+            WhatsApp: 0791418721
+        </a>
+    </div>
+
+    <!-- Cart Icon -->
+    <div class="cart-icon" onclick="showCart()">
+        🛒 <span id="cart-count">0</span>
+    </div>
+
+    <!-- Products -->
+    <div class="product-grid" id="products">
+        <!-- Products will load here -->
+    </div>
+
+    <!-- Payment Info -->
+    <div style="background: #f8f9fa; padding: 20px; text-align: center; margin: 20px;">
+        <h2>🔔 Kwishyura</h2>
+        <p><strong>MoMo Pay:</strong> 0791418721</p>
+        <p>Ohereza confirmation kuri WhatsApp: <strong>0791418721</strong></p>
+        <p>📍 Delivery: Kigali, Nyarugenge</p>
+    </div>
+
+    <script>
+        // Products Data
+        const products = [
+            {
+                id: 1,
+                name: { rw: "Igitambaro cy'umukobwa", en: "Lady Dress", fr: "Robe pour femme" },
+                price: 25000,
+                image: "https://via.placeholder.com/300x200/FFC0CB/000000?text=Dress+1",
+                category: "Dresses"
+            },
+            {
+                id: 2,
+                name: { rw: "Ihembe ry'abagabo", en: "Men's Shirt", fr: "Chemise pour homme" },
+                price: 18000,
+                image: "https://via.placeholder.com/300x200/87CEEB/000000?text=Shirt+1",
+                category: "Shirts"
+            },
+            {
+                id: 3,
+                name: { rw: "Ikanzu y'abagore", en: "Women's Kanzu", fr: "Kanzu pour femme" },
+                price: 35000,
+                image: "https://via.placeholder.com/300x200/98FB98/000000?text=Kanzu+1",
+                category: "Traditional"
+            }
+        ];
+
+        // Cart Array
+        let cart = [];
+
+        // Current Language
+        let currentLang = 'rw';
+
+        // Display Products
+        function displayProducts() {
+            const container = document.getElementById('products');
+            container.innerHTML = '';
+            
+            products.forEach(product => {
+                const productHTML = `
+                    <div class="product-card">
+                        <img src="${product.image}" alt="${product.name[currentLang]}" class="product-img">
+                        <h3>${product.name[currentLang]}</h3>
+                        <p class="price">${product.price.toLocaleString()} RWF</p>
+                        <button class="add-to-cart" onclick="addToCart(${product.id})">
+                            ${currentLang === 'rw' ? 'Ongeraho' : currentLang === 'en' ? 'Add to Cart' : 'Ajouter'}
+                        </button>
+                    </div>
+                `;
+                container.innerHTML += productHTML;
+            });
+        }
+
+        // Add to Cart
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            cart.push(product);
+            updateCartCount();
+            alert(currentLang === 'rw' ? 'Yongewe mu cart!' : currentLang === 'en' ? 'Added to cart!' : 'Ajouté au panier!');
+        }
+
+        // Update Cart Count
+        function updateCartCount() {
+            document.getElementById('cart-count').textContent = cart.length;
+        }
+
+        // Show Cart
+        function showCart() {
+            if(cart.length === 0) {
+                alert(currentLang === 'rw' ? 'Cart iri empty!' : currentLang === 'en' ? 'Cart is empty!' : 'Panier est vide!');
+                return;
+            }
+            
+            let total = 0;
+            let cartContent = currentLang === 'rw' ? '🌺 Ibyo mwiganye:\n\n' : 
+                             currentLang === 'en' ? '🌺 Your Cart:\n\n' : 
+                             '🌺 Votre Panier:\n\n';
+            
+            cart.forEach(item => {
+                cartContent += `• ${item.name[currentLang]} - ${item.price.toLocaleString()} RWF\n`;
+                total += item.price;
+            });
+            
+            cartContent += `\n💰 TOTAL: ${total.toLocaleString()} RWF`;
+            cartContent += `\n\n📞 Kwishyura kuri MoMo: 0791418721`;
+            cartContent += `\n💬 Ohereza screenshot kuri WhatsApp: 0791418721`;
+            
+            alert(cartContent);
+        }
+
+        // Change Language
+        function changeLanguage(lang) {
+            currentLang = lang;
+            displayProducts();
+            // Update buttons and texts based on language
+            document.querySelectorAll('.add-to-cart').forEach(btn => {
+                btn.textContent = lang === 'rw' ? 'Ongeraho' : lang === 'en' ? 'Add to Cart' : 'Ajouter';
+            });
+        }
+
+        // Initial Load
+        displayProducts();
+    </script>
+</body>
+</html>
